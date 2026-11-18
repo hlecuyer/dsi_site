@@ -8,6 +8,52 @@
      on retire .no-js pour activer le burger. */
   document.documentElement.classList.remove("no-js");
 
+  /* --- Repère de navigation ------------------------------------------------
+     Le lien de la section en cours de lecture reste souligné.
+     Règle simple : la dernière section dont le haut est passé sous le
+     bandeau est la section active. En bas de page, c'est la dernière. */
+  var entete = document.querySelector(".entete");
+  var liensSection = [].slice.call(document.querySelectorAll('.nav__liens a[href^="#"]'));
+  var sections = liensSection.map(function (lien) {
+    return document.querySelector(lien.getAttribute("href"));
+  });
+
+  function marquerRepere() {
+    if (!entete || !liensSection.length) return;
+    var seuil = entete.getBoundingClientRect().bottom + 8;
+    var actif = -1;
+
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i] && sections[i].getBoundingClientRect().top <= seuil) actif = i;
+    }
+
+    var auBout = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    if (auBout) {
+      for (var d = sections.length - 1; d >= 0; d--) {
+        if (sections[d]) { actif = d; break; }
+      }
+    }
+
+    liensSection.forEach(function (lien, rang) {
+      if (rang === actif) lien.setAttribute("aria-current", "true");
+      else lien.removeAttribute("aria-current");
+    });
+  }
+
+  var calculEnAttente = false;
+  function surDefilement() {
+    if (calculEnAttente) return;
+    calculEnAttente = true;
+    requestAnimationFrame(function () {
+      calculEnAttente = false;
+      marquerRepere();
+    });
+  }
+
+  window.addEventListener("scroll", surDefilement, { passive: true });
+  window.addEventListener("resize", surDefilement);
+  marquerRepere();
+
   var burger = document.getElementById("burger");
   var nav = document.getElementById("nav-principal");
   if (!burger || !nav) return;

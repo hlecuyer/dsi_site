@@ -216,6 +216,15 @@ section[id] { scroll-margin-top: 96px; }
 }
 .nav__liens a { text-decoration: none; }
 .nav__liens a:hover { text-decoration: underline; text-decoration-color: var(--orange); }
+
+/* Repère de navigation : la section visible garde son lien souligné.
+   Posé par script.js via aria-current ; sans JavaScript, aucun lien n'est actif. */
+.nav__liens a[aria-current="true"] {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
 .nav__cta { min-height: 44px; font-size: 16px; padding: 0 18px; }
 
 /* Bouton burger : masqué au-delà de 900 px */
