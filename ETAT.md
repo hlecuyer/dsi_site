@@ -33,6 +33,7 @@ organisations, section références trop longue (un quart de la page).
 - [x] Recette : Lighthouse 100/100/100/100, 235 Ko, LCP 1,8 s (2026-11-02)
 - [x] Mise en ligne sur `https://hlecuyer.github.io/dsi_site/` (2026-11-02)
 - [x] Photo de Hugo : on garde les deux portraits tels quels (décision du 02/11)
+- [x] Ajustements de contenu validés par Baptiste (22/12/2026) : fiche La Coop des Communs, fiche La Myne, biographie de Baptiste
 - [ ] Bascule du domaine dsi.coop vers GitHub Pages (DNS Infomaniak + accord de Connie)
 - [ ] Attendre les arbitrages de Baptiste (prix, dates « depuis », mot « coopérative »), puis corriger `docs/index.html` en une passe
 - [ ] Accord écrit des 5 organisations pour la reproduction de leur logo
