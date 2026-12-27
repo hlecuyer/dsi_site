@@ -35,6 +35,7 @@ organisations, section références trop longue (un quart de la page).
 - [x] Photo de Hugo : on garde les deux portraits tels quels (décision du 02/11)
 - [x] Ajustements de contenu validés par Baptiste (22/12/2026) : fiche La Coop des Communs, fiche La Myne, biographie de Baptiste
 - [x] Retouches de la section Équipe validées par Baptiste (27/12/2026) : photos agrandies, contraste et luminosité, survols, passage en deux colonnes dès ~1 053 px
+- [x] Frise de la méthode animée au défilement (solution A), validée par Baptiste (27/12/2026) : ligne continue qui se remplit, étapes allumées une à une, verticale sous 1 000 px
 - [ ] Bascule du domaine dsi.coop vers GitHub Pages (DNS Infomaniak + accord de Connie)
 - [ ] Attendre les arbitrages de Baptiste (prix, dates « depuis », mot « coopérative »), puis corriger `docs/index.html` en une passe
 - [ ] Accord écrit des 5 organisations pour la reproduction de leur logo
