@@ -94,6 +94,7 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .portrait__photo, .portrait__bio, .portrait__bio a { transition: none; }
 }
 
 body {
@@ -557,50 +558,72 @@ section[id] { scroll-margin-top: 96px; }
 .reference__note a { color: var(--papier); }
 
 /* --- Équipe ------------------------------------------------------------- */
-.equipe { padding: 104px 0; }
-.equipe .titre-section { max-width: 18ch; margin-bottom: 64px; }
+.equipe { padding: 93.6px 0; font-size: 17.1px; }
+.equipe .titre-section {
+  font-size: clamp(27px, 3.42vw, 43.2px);
+  max-width: 18ch;
+  margin-bottom: 57.6px;
+}
 .equipe__grille {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
-  column-gap: 64px;
-  row-gap: 64px;
+  grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
+  column-gap: 57.6px;
+  row-gap: 57.6px;
 }
-.portrait { display: flex; flex-direction: column; gap: 20px; }
+.portrait { display: flex; flex-direction: column; gap: 18px; }
 .portrait__entete {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: 14.4px;
 }
+.portrait__entete > div { min-width: 0; }
 .portrait__photo {
-  width: 168px;
-  height: 168px;
+  width: 194.526px;
+  height: 194.526px;
   border-radius: 50%;
   object-fit: cover;
-  border: 4px solid var(--encre);
+  border: 4.356px solid var(--encre);
+  filter: grayscale(1) contrast(1.1);
+  transition: filter .25s ease, border-color .25s ease;
 }
-.portrait--hugo .portrait__photo { border-color: var(--orange); }
+.portrait:hover .portrait__photo {
+  filter: grayscale(0) contrast(1.1);
+  border-color: var(--encre-filets);
+}
+.portrait--hugo .portrait__photo {
+  border-color: var(--orange);
+  filter: grayscale(1) contrast(1.21) brightness(1.1);
+}
+.portrait--hugo:hover .portrait__photo {
+  border-color: var(--orange);
+  filter: grayscale(0) contrast(1.21) brightness(1.1);
+}
 .portrait__nom {
   font-family: var(--police-titre);
   font-weight: 700;
-  font-size: 28px;
+  font-size: clamp(25.2px, 9.18vw, 30.24px);
   line-height: 1.15;
 }
-.portrait__role { font-weight: 700; }
-.portrait__bio { max-width: 34em; text-wrap: pretty; }
+.portrait__role { font-size: 20.52px; line-height: 1.52; margin-top: 0.1648em; font-weight: 700; min-height: 3.04em; }
+.portrait__bio { max-width: 34em; text-wrap: pretty; transition: color .25s ease; }
+.portrait:hover .portrait__bio,
+.portrait:hover .portrait__bio a { color: var(--encre-filets); }
+.portrait--hugo:hover .portrait__bio,
+.portrait--hugo:hover .portrait__bio a { color: var(--orange); }
 .equipe__partenaires {
-  margin-top: 56px;
-  padding: 20px 0;
-  border-top: 2px solid var(--encre);
-  border-bottom: 2px solid var(--encre);
+  margin-top: 50.4px;
+  padding: 18px 0;
+  border-top: 1.8px solid var(--encre);
+  border-bottom: 1.8px solid var(--encre);
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 7.2px 21.6px;
 }
 .equipe__partenaires strong {
   font-family: var(--police-titre);
   font-weight: 700;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 /* --- Famille de fonctions ----------------------------------------------- */
@@ -779,15 +802,23 @@ section[id] { scroll-margin-top: 96px; }
   .wrap { padding: 0 16px; }
   .offre__points { display: none; }
   .heros { padding: 56px 0 64px; }
-  .approche, .offre, .references, .equipe { padding: 72px 0; }
+  .approche, .offre, .references { padding: 72px 0; }
+  .equipe { padding: 64.8px 0; }
   .methode, .famille { padding: 64px 0; }
   .contact { padding: 72px 0 80px; }
   .approche__bloc { padding-right: 16px; }
   .reference { column-gap: 0; }
   .reference__logo { width: 104px; height: 60px; flex-basis: 104px; }
   .reference__logo--large { width: 130px; flex-basis: 130px; }
-  .portrait__photo { width: 120px; height: 120px; }
+  .portrait__photo { width: 138.672px; height: 138.672px; }
   .contact__mail { min-height: 60px; padding: 0 20px; }
+}
+
+@media (max-width: 450px) {
+  .portrait__entete {
+    grid-template-columns: 1fr;
+    gap: 14.4px;
+  }
 }
 
 /* Sans JavaScript : le burger ne peut rien ouvrir, on rétablit des liens
